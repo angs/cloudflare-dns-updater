@@ -1,0 +1,18 @@
+services:
+  cloudflare-dns-updater:
+    build: .
+    container_name: cloudflare-dns-updater
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - cloudflare-state:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "10"
+
+volumes:
+  cloudflare-state:
